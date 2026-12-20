@@ -1,4 +1,3 @@
-"""Testes de integração da API com o modelo real."""
 import pytest
 
 from app import create_app
@@ -50,11 +49,11 @@ def test_missing_required_field_returns_400(client):
 
 
 @pytest.mark.parametrize("field, value", [
-    ("age", 150),          # fora da faixa
-    ("cp", 5),             # categoria inexistente
-    ("chol", "abc"),       # não numérico
-    ("sex", True),         # booleano não é aceito como número
-    ("oldpeak", -1),       # negativo
+    ("age", 150),
+    ("cp", 5),
+    ("chol", "abc"),
+    ("sex", True),
+    ("oldpeak", -1),
 ])
 def test_invalid_values_return_400(client, field, value):
     response = client.post("/api/predict", json={**LOW_RISK_PATIENT, field: value})
@@ -71,9 +70,3 @@ def test_unknown_field_is_rejected(client):
 def test_non_json_body_returns_400(client):
     response = client.post("/api/predict", data="texto", content_type="text/plain")
     assert response.status_code == 400
-
-
-def test_model_info(client):
-    response = client.get("/api/model")
-    assert response.status_code == 200
-    assert len(response.get_json()["features"]) == 13

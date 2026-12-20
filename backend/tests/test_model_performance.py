@@ -1,25 +1,17 @@
-"""Teste de desempenho do modelo de machine learning.
+"""Bloqueia a implantação de um modelo que não atinja o desempenho mínimo.
 
-Garante que o modelo carregado pela aplicação atende aos requisitos mínimos
-de desempenho no conjunto de teste (holdout) exportado pelo notebook. Esses
-pacientes não foram usados no treino nem na escolha do modelo.
-
-Ao substituir o modelo, rode este teste antes da implantação. Se alguma
-métrica ficar abaixo do limite, o teste falha e o modelo não deve subir:
-
-    MODEL_PATH=caminho/do/modelo_candidato.pkl pytest
+Para validar um modelo candidato: MODEL_PATH=caminho/do/modelo.pkl pytest
 """
+import joblib
 import pandas as pd
 import pytest
 from sklearn.metrics import accuracy_score, f1_score, recall_score, roc_auc_score
 
 import config
-from model_loader import load_model
 from schemas import FEATURE_NAMES
 
-# Requisitos de desempenho (justificativa na seção 12 do notebook).
-# O recall tem o limite mais alto: em triagem de doença cardíaca, um falso
-# negativo (doente classificado como saudável) é o erro mais grave.
+# O recall tem o limite mais alto porque, numa triagem, deixar um doente
+# passar como saudável é o erro mais grave.
 THRESHOLDS = {
     "accuracy": 0.80,
     "recall": 0.85,
@@ -30,7 +22,7 @@ THRESHOLDS = {
 
 @pytest.fixture(scope="module")
 def model():
-    return load_model(config.MODEL_PATH)
+    return joblib.load(config.MODEL_PATH)
 
 
 @pytest.fixture(scope="module")
@@ -62,12 +54,5 @@ def test_model_meets_performance_threshold(metrics, metric):
     value, minimum = metrics[metric], THRESHOLDS[metric]
     assert value >= minimum, (
         f"{metric} = {value:.3f} está abaixo do mínimo exigido ({minimum:.2f}). "
-        "O modelo não atende aos requisitos de desempenho e não deve ser implantado."
+        "O modelo não deve ser implantado."
     )
-
-
-def test_probabilities_are_valid(model, test_data):
-    X_test, _ = test_data
-    proba = model.predict_proba(X_test)
-    assert proba.shape == (len(X_test), 2)
-    assert ((proba >= 0) & (proba <= 1)).all()

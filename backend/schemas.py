@@ -1,11 +1,5 @@
-"""Definição e validação dos dados de entrada do paciente.
-
-A validação acontece antes de os dados chegarem ao modelo: tipos, faixas
-plausíveis e categorias permitidas. Isso evita predições sobre dados sem
-sentido e impede que entradas maliciosas cheguem ao pipeline.
-"""
+import math
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -26,7 +20,7 @@ class CategoricalField:
     required: bool = True
 
 
-# A ordem é a mesma usada no treino do modelo (lista FEATURES do notebook).
+# Mesma ordem de atributos usada no treino do modelo.
 FIELDS = [
     NumericField("age", "Idade (anos)", 18, 100, integer=True),
     NumericField("trestbps", "Pressão arterial em repouso (mm Hg)", 80, 220, integer=True),
@@ -51,60 +45,40 @@ FIELDS = [
 FEATURE_NAMES = [field.name for field in FIELDS]
 
 
-def _to_number(value) -> Optional[float]:
-    # bool é subclasse de int em Python; true/false não deve ser aceito como número.
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, (int, float)):
-        return float(value)
-    if isinstance(value, str):
-        try:
-            return float(value.strip().replace(",", "."))
-        except ValueError:
-            return None
-    return None
+def _validate_field(field, value):
+    if value is None:
+        return None, "Campo obrigatório." if field.required else None
 
-
-def _validate_field(field, raw_value):
-    """Retorna (valor_validado, mensagem_de_erro)."""
-    if raw_value is None or raw_value == "":
-        if field.required:
-            return None, "Campo obrigatório."
-        return None, None  # ausente: o pipeline do modelo faz a imputação
-
-    number = _to_number(raw_value)
-    if number is None or number != number:  # number != number detecta NaN
+    # bool é subclasse de int, então true/false passaria como 1/0.
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         return None, "Deve ser um número."
 
     if isinstance(field, CategoricalField):
-        if not number.is_integer() or int(number) not in field.options:
+        if value not in field.options:
             allowed = ", ".join(str(k) for k in field.options)
             return None, f"Valor inválido. Opções: {allowed}."
-        return int(number), None
+        return int(value), None
 
-    if field.integer and not number.is_integer():
+    if field.integer and value != int(value):
         return None, "Deve ser um número inteiro."
-    if not field.min_value <= number <= field.max_value:
+    if not field.min_value <= value <= field.max_value:
         return None, f"Deve estar entre {field.min_value:g} e {field.max_value:g}."
-    return number, None
+    return value, None
 
 
 def validate_patient(payload):
-    """Valida o JSON recebido e retorna (dados_limpos, erros_por_campo)."""
     if not isinstance(payload, dict):
         return None, {"_body": "O corpo da requisição deve ser um objeto JSON."}
 
-    unknown = set(payload) - set(FEATURE_NAMES)
-    errors = {name: "Campo não reconhecido." for name in sorted(unknown)}
-
-    clean = {}
+    errors = {name: "Campo não reconhecido." for name in payload if name not in FEATURE_NAMES}
+    patient = {}
     for field in FIELDS:
         value, error = _validate_field(field, payload.get(field.name))
         if error:
             errors[field.name] = error
-        else:
-            clean[field.name] = value
+        elif value is not None:
+            patient[field.name] = value
 
     if errors:
         return None, errors
-    return clean, {}
+    return patient, {}

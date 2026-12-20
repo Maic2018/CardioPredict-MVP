@@ -8,7 +8,6 @@ import PatientForm from './components/PatientForm';
 import ResultCard from './components/ResultCard';
 import { ALL_FIELDS, EMPTY_FORM, EXAMPLES } from './fields';
 
-/** Converte os valores do formulário (strings) para o JSON esperado pela API. */
 function toPayload(values) {
   return Object.fromEntries(
     ALL_FIELDS.map(({ name }) => [name, values[name] === '' ? null : Number(values[name])]),

@@ -1,5 +1,3 @@
-# Sobe API (porta 5000) e front-end (porta 8080) com um único comando:
-#   docker compose up --build
 services:
   backend:
     build: ./backend

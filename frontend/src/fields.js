@@ -1,6 +1,4 @@
-// Definição dos campos do formulário. Espelha a validação do back-end
-// (backend/schemas.py): mesmas faixas, categorias e campos opcionais.
-
+// Faixas e categorias iguais às validadas em backend/schemas.py.
 export const SECTIONS = [
   {
     title: 'Dados do paciente',
@@ -114,7 +112,6 @@ export const ALL_FIELDS = SECTIONS.flatMap((section) => section.fields);
 
 export const EMPTY_FORM = Object.fromEntries(ALL_FIELDS.map((f) => [f.name, '']));
 
-// Pacientes fictícios para demonstração (os mesmos usados no notebook).
 export const EXAMPLES = {
   low: {
     age: 45, sex: 0, cp: 3, trestbps: 120, chol: 210, fbs: 0, restecg: 0,
