@@ -52,7 +52,7 @@ FEATURE_NAMES = [field.name for field in FIELDS]
 
 
 def _to_number(value) -> Optional[float]:
-    # bool é subclasse de int em Python; não queremos aceitar true/false como número.
+    # bool é subclasse de int em Python; true/false não deve ser aceito como número.
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
