@@ -12,13 +12,13 @@ API Flask e consumido por um front-end React.
 
 ## Conteúdo do repositório
 
-| Item do enunciado | Onde está |
+| Conteúdo | Onde está |
 |---|---|
-| Notebook de machine learning (itens 1 a 3) | [`notebook/MVP_Doenca_Cardiaca.ipynb`](notebook/MVP_Doenca_Cardiaca.ipynb) |
-| Back-end que carrega o modelo (item 4) | [`backend/`](backend/) |
-| Front-end para entrada de dados e exibição da predição (item 4) | [`frontend/`](frontend/) |
-| Teste automatizado de desempenho do modelo com PyTest (item 5) | [`backend/tests/test_model_performance.py`](backend/tests/test_model_performance.py) |
-| Reflexão sobre segurança e anonimização (item 6) | Seção 11 do notebook e [abaixo](#segurança-e-privacidade) |
+| Notebook de machine learning | [`notebook/MVP_Doenca_Cardiaca.ipynb`](notebook/MVP_Doenca_Cardiaca.ipynb) |
+| Back-end que carrega o modelo | [`backend/`](backend/) |
+| Front-end para entrada de dados e exibição da predição | [`frontend/`](frontend/) |
+| Teste automatizado de desempenho do modelo com PyTest | [`backend/tests/test_model_performance.py`](backend/tests/test_model_performance.py) |
+| Reflexão sobre segurança e anonimização | Seção 11 do notebook e [abaixo](#segurança-e-privacidade) |
 | Cópia do dataset | [`data/heart_disease_cleveland.csv`](data/heart_disease_cleveland.csv) |
 | Vídeo de apresentação | _link do vídeo_ |
 
