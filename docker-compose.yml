@@ -1,0 +1,22 @@
+# Sobe API (porta 5000) e front-end (porta 8080) com um único comando:
+#   docker compose up --build
+services:
+  backend:
+    build: ./backend
+    container_name: cardiopredict-backend
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  frontend:
+    build: ./frontend
+    container_name: cardiopredict-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy

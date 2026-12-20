@@ -1,0 +1,154 @@
+/* --------------------------------------------------------------------
+   Tema do CardioPredict: sobrescreve as variáveis CSS do Bootstrap 5.3
+   (sem recompilar Sass), como no projeto anterior.
+   -------------------------------------------------------------------- */
+
+:root {
+  --brand: #be123c;
+  --brand-dark: #9f1239;
+  --brand-soft: #fff1f2;
+  --line: #eceef4;
+
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-bg: #f6f7fb;
+  --bs-body-color: #1f2430;
+  --bs-secondary-color: #6b7280;
+  --bs-border-radius: 0.6rem;
+  --bs-border-radius-lg: 1rem;
+  --bs-primary: #be123c;
+  --bs-primary-rgb: 190, 18, 60;
+  --bs-link-color-rgb: 190, 18, 60;
+  --bs-success: #047857;
+  --bs-success-rgb: 4, 120, 87;
+  --bs-danger: #be123c;
+  --bs-danger-rgb: 190, 18, 60;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----------------------------- Botões ----------------------------- */
+
+.btn-primary {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+  font-weight: 500;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #fda4af;
+  box-shadow: 0 0 0 0.2rem rgba(190, 18, 60, 0.12);
+}
+
+/* ----------------------------- Layout ----------------------------- */
+
+.app-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--brand);
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.app-card {
+  border: 1px solid var(--line);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.result-sticky {
+  top: 1.5rem;
+  z-index: 1;
+}
+
+/* ----------------------------- Formulário ----------------------------- */
+
+.form-section {
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.form-section:last-of-type {
+  border-bottom: 0;
+}
+
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 0.75rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+/* ----------------------------- Resultado ----------------------------- */
+
+.result-placeholder-icon {
+  font-size: 2.5rem;
+  color: #d1d5db;
+}
+
+.result-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  font-size: 2rem;
+}
+
+.result-badge-danger {
+  background: var(--brand-soft);
+  color: var(--bs-danger);
+}
+
+.result-badge-success {
+  background: #ecfdf5;
+  color: var(--bs-success);
+}
+
+.probability-track {
+  position: relative;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #eef0f4;
+  overflow: hidden;
+}
+
+.probability-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.probability-cut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(31, 36, 48, 0.35);
+}

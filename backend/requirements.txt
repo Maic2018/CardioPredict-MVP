@@ -1,0 +1,13 @@
+Flask==3.1.3
+flasgger==0.9.7.1
+flask-cors==6.0.5
+
+# Mesmas versões usadas para treinar/exportar o modelo. Um pickle do
+# scikit-learn só é garantido na mesma versão em que foi gerado.
+scikit-learn==1.10.0
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+joblib==1.6.0
+
+pytest==9.2.0
