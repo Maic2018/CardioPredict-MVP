@@ -10,5 +10,6 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+.vs/
 # artefatos gerados ao rodar o notebook localmente (a cópia oficial fica em backend/ml_model)
 notebook/artifacts/
