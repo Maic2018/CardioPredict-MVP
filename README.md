@@ -10,7 +10,7 @@ Projeto acadêmico: o resultado não substitui avaliação médica.
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Maic2018/CardioPredict-MVP/blob/main/notebook/MVP_Doenca_Cardiaca.ipynb)
 
-**Vídeo de apresentação:** _link do vídeo_
+**Vídeo de apresentação:** [https://www.youtube.com/watch?v=C-_MWtzYjRo](https://www.youtube.com/watch?v=C-_MWtzYjRo)
 
 ```
 ├── notebook/    Notebook do Colab: análise, treino, avaliação e exportação do modelo
